@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no" />
+  <meta name="theme-color" content="#080e12" />
+  <title>THE LAST TIDE — Isla Nublar</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="game"></div>
+  <div class="film-grain"></div>
+  <div class="vignette"></div>
+  <div id="hud" class="hidden">
+    <header class="topbar">
+      <div class="brand"><span class="brand-mark">☠</span><div><strong>ISLA <i>NUBLAR</i></strong><small>FIELD SURVIVAL // 04:17 PM</small></div></div>
+      <div class="objective"><span class="objective-kicker">CURRENT OBJECTIVE</span><strong id="objectiveText">Find the supply key</strong></div>
+      <div class="day-clock"><span class="sun-icon">◒</span><div><strong id="timeText">DAYLIGHT</strong><small>STORM FRONT APPROACHING</small></div></div>
+    </header>
+    <div class="mission-card"><div class="mission-title"><span class="status-dot"></span> EVACUATION CHECKLIST</div>
+      <div class="task" id="taskKey"><span class="task-check">○</span><span>Find the boat key</span><b>01</b></div>
+      <div class="task" id="taskFood"><span class="task-check">○</span><span>Collect emergency rations</span><b id="foodCount">0 / 2</b></div>
+      <div class="task" id="taskBattery"><span class="task-check">○</span><span>Find flashlight batteries</span><b>0 / 1</b></div>
+      <div class="task" id="taskBoat"><span class="task-check">○</span><span>Reach the marina</span><b>—</b></div>
+    </div>
+    <div class="crosshair"><span></span><i></i></div>
+    <div id="interaction" class="interaction hidden"><kbd>E</kbd><span id="interactionText">PICK UP</span></div>
+    <div id="toast" class="toast"></div>
+    <div class="bottom-left"><div class="noise-meter"><div class="meter-label">SOUND</div><div class="meter-track"><i id="noiseBar"></i></div><span id="noiseText">QUIET</span></div><div class="health"><span>VITALS</span><div><i></i><i></i><i></i><i></i><i></i></div></div></div>
+    <div class="bottom-right"><div class="compass"><span>N</span><div class="compass-dial">⌖</div><span id="direction">NE</span></div><div class="controls-hint"><kbd>F</kbd> FLASHLIGHT <kbd>C</kbd> CROUCH</div></div>
+    <div id="threat" class="threat hidden"><span>!</span><div><b>YOU HAVE BEEN HEARD</b><small>SOMETHING IS CLOSING IN</small></div></div>
+    <div id="damage" class="damage"></div>
+  </div>
+  <section id="intro" class="screen">
+    <div class="intro-content"><div class="eyebrow"><span></span> A FIRST-PERSON SURVIVAL HORROR</div><h1>THE<br><em>LAST TIDE</em></h1><p class="intro-sub">THE ISLAND DOESN'T GIVE BACK WHAT IT TAKES.</p><div class="intro-rule"></div>
+      <p class="story">Three nights since the evacuation. The ferry never came.<br>Find the supplies. Find the boat. Get off the island.</p>
+      <button id="startButton" class="primary-button"><span>ENTER THE ISLAND</span><b>↗</b></button>
+      <div class="intro-controls"><span><kbd>W A S D</kbd> MOVE</span><span><kbd>SHIFT</kbd> RUN</span><span><kbd>F</kbd> FLASHLIGHT</span><span><kbd>E</kbd> INTERACT</span></div>
+      <div class="warning-line">HEADPHONES RECOMMENDED <span>•</span> KEEP YOUR FOOTSTEPS QUIET</div>
+    </div><div class="intro-side"><span>FIELD RECORDING 01</span><span>09° 53′ N / 118° 35′ E</span><span>NO CONTACT SINCE 04:17 PM</span></div>
+  </section>
+  <section id="ending" class="screen hidden"><div class="ending-card"><span class="eyebrow">EVACUATION COMPLETE</span><h2>THE SEA<br><em>IS QUIET.</em></h2><p>You made it off Isla Nublar. For now.</p><button id="restartButton" class="primary-button"><span>PLAY AGAIN</span><b>↻</b></button></div></section>
+  <div id="mobileControls" class="mobile-controls hidden"><div class="mobile-stick" id="stick"><i></i></div><div class="mobile-buttons"><button id="runTouch">RUN</button><button id="interactTouch">E</button></div></div>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
